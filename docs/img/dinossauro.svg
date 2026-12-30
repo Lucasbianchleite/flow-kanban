@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="184" viewBox="0 0 240 184" class="dino" role="img" aria-labelledby="mascote">
+  <title id="mascote">Dinossauro do Flow varrendo teias</title>
+  <!-- Ilustração do template littleSweeper, com o tema da coluna Em revisão. -->
+  <style>
+    .dino {--silk:#96a9c5;--dust:#b2cbe6;--dino-shadow:#506e9b20;--loop:3.7s;--skin:#c4b1ff;--body:#b09af0;--edge:#7660bc;--dot:#8c77d7}
+    .dino .dino-body{transform-origin:89px 140px;animation:dino-breathe var(--loop) ease-in-out infinite}
+    .dino .dino-head{transform-origin:94px 94px;animation:dino-nod var(--loop) ease-in-out infinite}
+    .dino .dino-tail{transform-origin:72px 126px;animation:dino-wag 1.85s ease-in-out infinite}
+    .dino .dino-eye{transform-origin:98px 62px;animation:blink 4.8s ease-in-out infinite}
+    .dino .sweep{transform-origin:134px 104px;animation:sweep var(--loop) ease-in-out infinite}
+    .dino .paw{transform-origin:94px 112px;animation:grip var(--loop) ease-in-out infinite}
+    .dino .cobweb{transform-origin:212px 153px;animation:clear-web var(--loop) ease-in-out infinite}
+    .dino .dust-puff{transform-origin:178px 145px;animation:brush-dust var(--loop) ease-out infinite}
+    .dino .clean-spark{transform-origin:193px 104px;animation:clean-star var(--loop) ease-out infinite}
+    @keyframes dino-breathe{0%,62%,100%{transform:scaleY(1)}22%,48%{transform:skewX(-2.5deg) scaleY(.96)}72%{transform:scaleY(1.018)}}
+    @keyframes dino-nod{0%,60%,100%{transform:rotate(-2deg)}22%,47%{transform:rotate(5deg)}77%{transform:rotate(-6deg)}}
+    @keyframes dino-wag{0%,100%{transform:rotate(3deg)}50%{transform:rotate(15deg)}}
+    @keyframes blink{0%,28%,32%,76%,81%,100%{transform:scaleY(1)}30%,79%{transform:scaleY(.085)}}
+    @keyframes sweep{0%,8%,60%,100%{transform:rotate(14deg) translateY(-5px)}23%,48%{transform:rotate(-23deg) translateY(9px)}34%{transform:rotate(10deg) translateY(-2px)}75%{transform:rotate(6deg)}}
+    @keyframes grip{0%,8%,60%,100%{transform:rotate(-4deg)}23%,48%{transform:rotate(8deg) translateX(3px)}34%{transform:rotate(-2deg)}}
+    @keyframes clear-web{0%,10%,100%{transform:scale(1);opacity:.88}23%,35%{transform:scale(.76,.88);opacity:.63}48%,64%{transform:scale(.05);opacity:0}71%{opacity:.24;transform:scale(.26)}}
+    @keyframes brush-dust{0%,14%,40%{opacity:0;transform:translate(-8px,2px) scale(.35)}21%,48%{opacity:.8;transform:translate(4px,-1px) scale(.79)}33%,63%,100%{opacity:0;transform:translate(21px,-24px) scale(1.32)}}
+    @keyframes clean-star{0%,44%,81%,100%{opacity:0;transform:scale(.18) rotate(-12deg)}57%,66%{opacity:1;transform:scale(1) rotate(7deg)}}
+    .dino :is([fill="#75e1b6"],[fill="#a5f0c4"]){fill:var(--skin)}
+    .dino :is([fill="#61d4a7"],[fill="#62c79c"],[fill="#65d9ad"],[fill="#62d5a7"],[fill="#67dbae"]){fill:var(--body)}
+    .dino :is([fill="#299b85"],[fill="#379c88"],[fill="#22977e"],[fill="#299982"],[fill="#269b82"],[fill="#27967d"],[fill="#38ac89"]){fill:var(--edge)}
+    .dino :is([fill="#38b294"],[fill="#2aaf8d"],[fill="#28a88b"],[fill="#328572"]){fill:var(--dot)}
+    .dino [stroke="#348e76"]{stroke:var(--edge)}
+    .dino [fill="#c5f8dc"]{fill:#ffffff9e}
+    .dino [stroke="#b4f4cb"]{stroke:#ffffff82}
+    @media (prefers-reduced-motion:reduce){.dino *{animation:none!important}.dust-puff,.clean-spark{opacity:0}}
+  </style>
+  <g transform="translate(240 0) scale(-1 1)">
+  <ellipse cx="113" cy="157" rx="91" ry="8" fill="var(--dino-shadow)"/>
+  <g class="cobweb" fill="none" stroke="var(--silk)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+    <path d="M148 153h64V86M212 153l-60-30m60 30-41-52m41 52-18-64"/>
+    <path d="M153 153q9-13-1-30 17-3 19-22 16 5 23-12 10 7 18-3M169 153q7-11 1-21 14-3 12-17 12 4 17-7 8 5 13-2M185 153q5-6 0-13 9-1 9-10 7 2 10-4 4 3 8-1M198 153q2-3 0-7 5 0 5-4 4 1 5-3l4 1"/>
+    <path d="M212 86V67m-60 56-7-3m26-19-7-9m30-3-3-10" opacity=".5"/>
+  </g>
+  <g class="dino-tail">
+    <path fill="#379c88" d="M79 104C50 133 39 109 20 103 9 99 10 112 16 125c10 24 44 29 68 10Z"/>
+    <path fill="#65d9ad" d="M74 110c-26 20-44-4-53-5-14-4-2 19 5 25 16 13 36 7 50 1Z"/>
+    <path fill="#c8f1b5" d="M15 109q5 32 53 20l-1 11q-41 12-52-31Z"/>
+    <path fill="#28a88b" d="M36 116q-1-4 4-3t5 5q-3 3-9-2m17 6q0-4 6-3t3 5q-10 4-9-2"/>
+  </g>
+  <path fill="#299982" d="M100 123q9-8 17 1l3 16q16 7 7 14-7 4-22 1l-11-8z"/>
+  <path fill="#62c79c" d="M101 132q10-6 15 1l2 11q10 3 9 7-3 5-18 2l-9-5z"/>
+  <path fill="#fff0c2" d="M117 154q1-7 5-6l1 6m-11 0q0-7 4-6v6"/>
+  <g class="dino-body">
+    <path fill="#ffad58" stroke="#e98742" stroke-width="1.5" d="M66 113q-22-5-8-16l10-2q-22-10-5-18l15-2 6 25z"/>
+    <path fill="#22977e" d="M77 77q-22 20-20 48c2 30 54 37 65 8q5-11-1-26l-8-30Z"/>
+    <path fill="#61d4a7" d="M78 78c-18 18-22 47-13 57q19 20 46 7 14-10 10-30l-8-33z"/>
+    <path fill="#fcf1bc" d="M91 97q-26 51 12 49 22-6 16-34l-4-13Z"/>
+    <path d="M93 119q11 5 23 1m-24 10q13 4 23 0" stroke="#ebcf8c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path fill="#2aaf8d" d="M64 108q0-5 4-5t4 5q-3 5-8 0m5 9q0-6 5-4t1 6q-6 2-6-2"/>
+    <path fill="#38ac89" d="M113 93q7-7 20 0t-5 13l-13-2z"/>
+    <g class="dino-head">
+      <path fill="#ffa348" stroke="#e3893d" stroke-width="1.5" d="M69 67Q43 52 62 46L72 45Q51 27 78 30L87 33Q80 8 99 19L111 36Z"/>
+      <path fill="#299b85" d="M68 89C42 50 75 20 110 27 126 29 138 39 138 56c15 0 22 9 22 22 0 20-18 28-45 28-20 1-38-5-47-17Z"/>
+      <path fill="#75e1b6" d="M67 82C50 47 79 23 108 28c19 3 27 12 27 31 16-2 23 8 23 19 0 21-25 24-43 24-24 0-40-6-48-20Z"/>
+      <path fill="#a5f0c4" d="M97 82q12-19 37-22c23-4 32 26 9 36-14 6-38 5-46-14Z"/>
+      <path fill="#c5f8dc" d="M78 42q10-12 30-10 8 3 1 5-18-1-27 8-7 3-4-3Z"/>
+      <path fill="#38b294" d="M67 57q1-9 7-6t-1 10q-6 2-6-4m8-9q2-6 6-3t-2 6q-4 1-4-3"/>
+      <g class="dino-eye">
+        <ellipse cx="98" cy="62" rx="10.5" ry="12.7" fill="#fffef7"/>
+        <ellipse cx="100" cy="63" rx="8.7" ry="11" fill="#123745"/>
+        <ellipse cx="98" cy="58" rx="3.5" ry="3.6" fill="white"/><circle cx="104" cy="66" r="1.6" fill="#9bedef"/>
+      </g>
+      <path d="M90 44q6-4 12-2" fill="none" stroke="#348e76" stroke-linecap="round" stroke-width="2.6"/>
+      <ellipse fill="#ff9f96" cx="85" cy="78" rx="8.5" ry="4.5"/><path d="m82 77 1 2m3-2 1 2" stroke="#ffcec1" stroke-width="1.8" stroke-linecap="round"/>
+      <g fill="#328572"><ellipse cx="135" cy="69" rx="2.5" ry="3.1"/><ellipse cx="147" cy="69" rx="2.1" ry="2.8"/></g>
+      <path d="M110 82q10 8 23 3-12 17-23-3Z" fill="#24515a"/><path d="M116 89q6-2 11 0-6 6-11 0" fill="#ff9897"/>
+      <path fill="#fff" d="m114 84 5 2-3 3z"/>
+      <path d="M110 82q10 8 23 3" stroke="#254657" stroke-linecap="round" stroke-width="2.3" fill="none"/>
+    </g>
+  </g>
+  <path fill="#27967d" d="M63 123q7-11 19-2 7 6 5 20 13 5 8 13-2 6-21 3-14-3-11-34Z"/>
+  <path fill="#62d5a7" d="M63 124q8-11 17-3 6 6 4 22 12 4 9 10-2 3-17 1-12-3-13-30Z"/>
+  <path fill="#fff0c2" d="M79 154q1-9 5-6l1 7m1 0q0-8 4-6l2 5"/>
+  <g class="sweep">
+    <path d="m126 90 38 47" stroke="#884c2e" stroke-width="6.8" stroke-linecap="round"/>
+    <path d="m125.5 89.6 38 47" stroke="#f4ae61" stroke-width="4.2" stroke-linecap="round"/>
+    <path fill="#b96b2e" d="M152 133q4-10 12-8 6 10 23 16-6 11-31 17 3-13-4-25Z"/>
+    <path fill="#ffd067" d="M153 131q5-7 10-6 7 9 24 15-13 13-30 16 3-13-4-25Z"/>
+    <path d="m158 133 5 19m-2-20q3 11 9 17m-5-17q4 8 12 13m-6-10 11 7" stroke="#e59834" stroke-linecap="round" stroke-width="2" fill="none"/>
+    <path d="m151 133 12-9 5 6-14 9z" fill="#ba5430"/><path d="m153 134 11-8" stroke="#ff8864" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="paw"><path d="M94 111q6-9 19-4l18-11c12-6 18 11 9 16l-26 10q-19 2-20-11Z" fill="#269b82"/><path d="M94 110q5-8 18-4l19-11c9-6 17 8 8 13l-25 11q-19 1-20-9Z" fill="#67dbae"/><path d="m135 99 2 4m-6-2 2 4" stroke="#b4f4cb" stroke-linecap="round" stroke-width="2.6"/></g>
+  <g class="dust-puff" fill="var(--dust)"><circle cx="175" cy="147" r="5"/><circle cx="181" cy="141" r="7"/><circle cx="190" cy="145" r="5"/><circle cx="199" cy="137" r="2.6"/><circle cx="183" cy="130" r="2"/></g>
+  <g class="clean-spark" fill="#ffbd56"><path d="m189 94 2.8 9 8 3-8 3-2.8 9-3-9-8-3 8-3Z"/><path d="m206 72 2 6 5 2-5 2-2 6-2-6-6-2 6-2Z"/></g>
+  </g>
+</svg>

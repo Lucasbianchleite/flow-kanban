@@ -64,19 +64,45 @@ Na versão de servidor, outra chave protege o conteúdo serializado antes da per
 | [sync.js](../assets/js/sync.js) · [device.js](../assets/js/device.js) | Escolha da cópia, autenticação e acesso lembrado |
 | [server.mjs](../server.mjs) | API, autenticação e persistência local |
 
+## 📦 Ambiente de referência
+
+A validação partiu de um clone limpo do [Flow Kanban](https://github.com/Lucasbianchleite/flow-kanban). A interface abriu diretamente pelo `index.html`. Os testes usaram **Node.js 24.24.0**, **SQLite 3.54.1** e **Microsoft Edge 159.0.4402.78** em perfis descartáveis no Windows.
+
+Para conferir seu ambiente, execute na raiz do projeto.
+
+```sh
+git --version
+node --version
+node -p "process.versions.sqlite"
+```
+
+O último comando consulta a versão integrada ao Node.js. O servidor usa [`node:sqlite`](../server.mjs) e dispensa a instalação do executável `sqlite3`. A imagem `node:24-bookworm-slim` acompanha a linha principal 24, então a versão de correção do Node.js e a biblioteca SQLite podem variar entre builds.
+
+A interface usa os recursos disponíveis no navegador, como Web Crypto, IndexedDB e eventos de toque. O código de [sincronização](../assets/js/sync.js) identifica os dados do arquivo com `flow-v1`. Esse identificador pertence ao formato do Flow. O cliente não fixa uma versão da API REST do GitHub no cabeçalho HTTP.
+
 ## 🧪 Reproduzir os testes
 
 Na raiz do projeto, com Node.js 24 e npm, execute os comandos em uma cópia de desenvolvimento. Os testes usam perfis descartáveis. O roteiro móvel atualiza as imagens em `docs/img`.
 
 ```sh
-npm install --no-save --package-lock=false playwright marked sharp
-npx playwright install chromium
+npm install --no-save --package-lock=false playwright@1.62.1 marked@17.0.5 sharp@0.35.6
+npm ls --depth=0 playwright marked sharp
+```
+
+Para reproduzir a escolha de navegador no Windows, use o PowerShell e ajuste o caminho do Edge à sua instalação.
+
+```powershell
+$env:BROWSER_PATH = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+(Get-Item -LiteralPath $env:BROWSER_PATH).VersionInfo.ProductVersion
+```
+
+Se preferir o Chromium fornecido pelo Playwright, abra um terminal sem a variável `BROWSER_PATH` e execute `npx playwright install chromium`. Depois, rode os três testes no terminal escolhido.
+
+```sh
 node tests/mobile.cjs
 node tests/pages.cjs
 node tests/local.cjs
 ```
-
-Para usar um Chromium já instalado, defina `BROWSER_PATH` com o caminho do executável antes de iniciar os testes.
 
 | Roteiro | O que ele verifica |
 | --- | --- |

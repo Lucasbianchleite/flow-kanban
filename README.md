@@ -1,27 +1,68 @@
 <h1 align="center"><img src="docs/img/flow.svg" width="34" alt=""> Flow Kanban</h1>
 
-<p align="center"><strong>Planeje no computador, mova cartões no celular e escolha onde guardar seus dados.</strong></p>
-
 <p align="center">
-  <a href="https://github.com/Lucasbianchleite/flow-kanban/archive/refs/heads/main.zip">📦 Baixar o projeto</a>　·　
   <a href="docs/uso.md">📱 Primeiro quadro</a>　·　
-  <a href="docs/README.md">📚 Manual com imagens</a>　·　
-  <a href="docs/desenvolvimento.md">🧪 Testes</a>
+  <a href="docs/README.md">📚 Manual ilustrado</a>　·　
+  <a href="docs/desenvolvimento.md">🏗️ Arquitetura e testes</a>　·　
+  <a href="docs/api.md">🧩 API local</a>
 </p>
+
+## 📄 Visão geral
+
+<img align="right" src="docs/img/dinossauro.svg" width="112" alt="Dinossauro do Flow varrendo teias">
+
+O **Flow Kanban** é uma aplicação web para organizar projetos, prazos e tarefas no computador e no celular. A interface salva os quadros no navegador e oferece duas formas de sincronização. A primeira usa a API do GitHub com um repositório privado. A segunda usa um servidor próprio com Node.js e SQLite.
+
+## 🚀 Clonar e executar
+
+Com o **Git** instalado, abra o terminal na pasta em que deseja guardar o projeto e execute os comandos abaixo.
+
+```sh
+git clone https://github.com/Lucasbianchleite/flow-kanban.git
+cd flow-kanban
+```
+
+Abra `index.html` em um navegador atualizado. O quadro de exemplo tem quatro colunas e funciona sem instalar dependências. Se preferir, [baixe o ZIP](https://github.com/Lucasbianchleite/flow-kanban/archive/refs/heads/main.zip) e extraia a pasta inteira.
+
+Para continuar em outro aparelho, siga o [guia do GitHub Pages](docs/pages.md) ou o [guia do servidor local](docs/servidor.md). O clone traz o código e os exemplos. As tarefas pessoais ficam fora do repositório.
+
+## 📦 Tecnologias e versões
+
+O servidor foi testado com **Node.js 24.24.0** e **SQLite 3.54.1**. A interface usa os recursos do próprio navegador, sem framework ou etapa de compilação.
+
+| Componente | Versão ou padrão | Função no Flow |
+| --- | --- | --- |
+| 🌐 HTML e CSS | HTML5, Grid e Flexbox | Estrutura das telas e adaptação do quadro à largura disponível |
+| 📱 JavaScript | APIs nativas do DOM e eventos de toque | Edição de cartões, filtros e avanço do carrossel durante o arrasto |
+| 🎨 SVG e CSS | SVG animado com `@keyframes` | Paisagem, ícones de prioridade e mascote das colunas vazias |
+| 💾 Web Storage e IndexedDB | APIs do navegador | O `localStorage` mantém os quadros. O IndexedDB guarda a conexão opcional |
+| 🔐 Web Crypto API | PBKDF2-SHA-256 e AES-256-GCM | Deriva a chave a partir do PIN e cifra o conteúdo do quadro |
+| ☁️ GitHub Pages e API REST | Contents API · formato interno `flow-v1` | O Pages entrega a interface. A API atualiza `dados.json` no repositório privado |
+| 🟢 Node.js | **24.24.0** | Serve a interface e atende `GET` e `PUT` em `/api/boards` |
+| 🗄️ SQLite | **3.54.1** via `node:sqlite` | Armazena os dados cifrados e verifica a versão antes de gravar |
+| 🐳 Docker e Compose | Imagem `node:24-bookworm-slim` | Execução opcional em contêiner com volume persistente |
+
+O [Dockerfile](Dockerfile) fixa a linha 24 do Node.js e o [Compose](compose.yaml) configura a porta local 3000. O contêiner ainda não foi executado nos testes. As versões do Docker Engine e do Compose ficam a cargo do ambiente de instalação.
+
+### 🧪 Ferramentas de desenvolvimento
+
+| Ferramenta | Versão utilizada | Finalidade |
+| --- | --- | --- |
+| Git para Windows | `2.56.0.windows.4` | Clonagem e versionamento |
+| Microsoft Edge | `159.0.4402.78` | Navegador usado para validar a interface e emular o toque |
+| Playwright | `1.62.1` | Testes de interação, sincronização e capturas de tela |
+| Marked | `17.0.5` | Conversão dos guias Markdown em um manual HTML offline |
+| Sharp | `0.35.6` | Montagem da demonstração animada do carrossel em WebP |
+
+Veja [como conferir as versões e reproduzir os testes](docs/desenvolvimento.md).
+
+## 🦖 O Flow em uso
 
 ![Cena ilustrativa do Flow Kanban aberto no notebook e no celular ao lado do mascote](docs/img/capa.webp)
 
-Criei o **Flow** para acompanhar minhas metas em dois aparelhos. Queria organizar a semana no PC, concluir tarefas pelo celular e evitar a despesa de manter um servidor ligado para um quadro pessoal.
+Criei o Flow para planejar a semana no computador e acompanhar minhas metas pelo celular sem manter um servidor ligado só para isso. No exemplo abaixo, o **Estúdio Aurora** tem sete tarefas em quatro etapas. A barra no topo acompanha as entregas do projeto, e cada cartão pode ter seu próprio checklist.
 
-A solução começou com **HTML, CSS e JavaScript**. O navegador guarda as alterações e, se você quiser sincronizar, pode usar um arquivo privado no GitHub ou um servidor próprio com **Node.js e SQLite**. Os dois modos compartilham a interface.
-
-## 🚀 Experimente o Flow
-
-1. [Baixe o ZIP](https://github.com/Lucasbianchleite/flow-kanban/archive/refs/heads/main.zip), extraia a pasta inteira e abra `index.html` no navegador.
-2. Em **Novo quadro**, crie um projeto. Adicione uma tarefa com prioridade, prazo e checklist.
-3. Mova o cartão para **Concluído** e observe a porcentagem mudar. Use **Lista** para conferir as entregas de uma vez.
-
-**Só quer conhecer o aplicativo?** Esses três passos funcionam sem cadastro ou instalação de pacotes. Para manter suas tarefas, use sempre o mesmo endereço e perfil de navegador. Exporte um backup antes de trocar de aparelho ou de instalação.
+Para reproduzir o exemplo, selecione **Novo quadro**, adicione uma tarefa com prioridade e prazo e mova o cartão para **Concluído**. Se preferir ver as entregas de uma vez, alterne para **Lista**.
 
 ![Tela real do Estúdio Aurora com sete tarefas, quatro colunas e duas entregas concluídas](docs/img/quadro.png)
 
@@ -141,4 +182,4 @@ A emulação de toque foi feita em Chromium. Os testes automatizados não cobrem
 
 <p align="center"><strong>🦖 Quando a coluna fica vazia, o dinossauro cuida das teias.</strong></p>
 
-<sub>As telas e a gravação foram capturadas localmente com o projeto fictício Estúdio Aurora. As cenas fotográficas de abertura e encerramento foram geradas com IA a partir da interface.</sub>
+<sub>As telas e a gravação foram capturadas localmente com o projeto fictício Estúdio Aurora. As cenas fotográficas do notebook e do mascote foram geradas com IA a partir da interface.</sub>
