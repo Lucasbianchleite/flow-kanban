@@ -1,64 +1,88 @@
-# Executar o Flow em um servidor próprio
+# 🖥️ Servidor local com SQLite
 
-[Voltar ao projeto](../README.md)
+O próprio computador pode servir a interface e guardar a cópia compartilhada. Um processo Node.js atende o navegador e grava os dados em um arquivo SQLite. A instalação usa módulos nativos e funciona sem uma conta no GitHub.
 
-A aplicação serve a interface e a API na mesma origem. O servidor usa módulos nativos do Node.js, incluindo [node:sqlite](https://nodejs.org/docs/latest-v24.x/api/sqlite.html). O SQLite foi escolhido porque há um único espaço de trabalho e uma operação de gravação por vez. Isso dispensa a instalação de outro serviço de banco de dados.
+> **Duas chaves, dois papéis.** `FLOW_TOKEN` autoriza os aparelhos a ler e gravar. `FLOW_KEY` protege o conteúdo no banco e fica no servidor. Só o primeiro valor vai para o formulário do Flow.
 
-## Opção A · Node.js 24
+## 1. Inicie com Node.js 24
 
-Na pasta que contém `server.mjs`, execute uma vez para gerar duas chaves aleatórias independentes.
+Abra um terminal na pasta que contém `server.mjs`. Confira a versão e gere os segredos uma única vez.
 
 ```sh
+node --version
 node server.mjs --init
 ```
 
-O comando recusa sobrescrever um `.env` existente. Para iniciar, execute o comando abaixo e mantenha o processo aberto.
+O comando cria um `.env` com duas sequências aleatórias independentes de 32 bytes em Base64URL. Se o arquivo já existe, a inicialização se recusa a substituí-lo. Guarde uma cópia privada e restrinja a leitura ao usuário do serviço.
+
+Para iniciar, use o comando abaixo a cada sessão.
 
 ```sh
 node --env-file=.env server.mjs
 ```
 
-Abra [o Flow local](http://127.0.0.1:3000) e escolha **Sincronizar**. Copie somente o valor de `FLOW_TOKEN` do arquivo `.env` para o formulário. Confirme o primeiro envio no dispositivo de origem. Use sempre o mesmo endereço no navegador, pois `localhost` e `127.0.0.1` mantêm cópias locais distintas.
+O terminal deve indicar **Flow na porta 3000**. Abra [http://127.0.0.1:3000](http://127.0.0.1:3000) e mantenha o processo em execução. Para parar, use `Ctrl+C` no terminal do servidor.
 
-## Opção B · Docker Compose
+## 2. Verifique onde os dados estão
 
-Se já criou o `.env`, pule a geração. Se tiver somente Docker, gere o arquivo na pasta do projeto a partir de um terminal PowerShell ou Bash.
+Abrir o endereço já permite editar o quadro no navegador. A primeira gravação dos seus quadros **no servidor** acontece quando você ativa a sincronização e confirma o envio.
+
+| Código do servidor | Primeiro envio | Confirmação |
+| :---: | :---: | :---: |
+| ![Campo do código de acesso vazio](img/passos/servidor.png) | ![Três quadros prontos para enviar](img/passos/inicial.png) | ![Horário da sincronização confirmada](img/passos/sucesso.png) |
+
+1. No menu lateral, abra **Sincronizar**. O campo deve se chamar **Código do servidor**. Se aparecer **Token do GitHub**, confira se abriu o endereço servido pelo Node.
+2. Informe somente o valor de `FLOW_TOKEN` e selecione **Conectar**.
+3. Exporte um backup, confira a contagem e confirme o primeiro envio no dispositivo de origem.
+4. Em um segundo perfil de navegador, conecte e escolha **Usar versão do servidor**. Crie uma tarefa e use **Verificar agora** no primeiro perfil para conferir a volta.
+
+O endereço `localhost` e o IP `127.0.0.1` criam origens diferentes para o navegador. Escolha um endereço e use-o sempre para manter a mesma cópia local.
+
+## 🐳 Alternativa com Docker Compose
+
+Use esta opção **no lugar** do processo Node iniciado no terminal. Se já houver um `.env`, pule a geração. Se você só tiver Docker instalado, rode o comando abaixo em PowerShell ou Bash na raiz do projeto.
 
 ```sh
 docker run --rm --mount "type=bind,source=${PWD},target=/app" -w /app node:24-bookworm-slim node server.mjs --init
 ```
 
+Suba o serviço e confira os logs.
+
 ```sh
 docker compose up -d --build
+docker compose ps
 docker compose logs flow
 ```
 
-O serviço fica em [127.0.0.1 na porta 3000](http://127.0.0.1:3000). O Compose monta o volume `flow-data` em `/data`. Para parar e preservar o volume, use `docker compose down`. A opção `-v` remove volumes e pode apagar os quadros.
+O [Dockerfile](../Dockerfile) usa Node.js 24 e um usuário sem privilégios de administrador. O [Compose](../compose.yaml) publica a porta no loopback do computador e monta um volume em `/data`. Abra o mesmo endereço local e siga os passos de conexão.
 
-O banco nativo e o volume Docker são independentes. Para migrar entre as duas instalações, exporte um backup antes da mudança. Use uma única instalação por vez na mesma porta.
+Para encerrar preservando o volume, use `docker compose down`. A [opção de remoção de volumes](https://docs.docker.com/reference/cli/docker/compose/down/) pode apagar o banco. O diretório nativo e o volume Docker são independentes. Ao migrar, exporte os quadros da instalação de origem antes de mudar.
 
-## Configuração
+## ⚙️ Configuração
 
-| Variável | Função |
-| --- | --- |
-| `FLOW_TOKEN` | Autoriza leitura e gravação de todo o espaço. Configure nos seus aparelhos. |
-| `FLOW_KEY` | Cifra o conteúdo antes da escrita no SQLite. Mantenha somente no servidor e em uma cópia segura. |
-| `FLOW_HOST` | Por padrão, `127.0.0.1`. No contêiner, o processo escuta em todas as interfaces internas e o Compose publica a porta apenas no loopback do computador. |
-| `PORT` | Porta HTTP do processo. O padrão é `3000`. |
-| `FLOW_DIR` | Diretório do banco. O padrão nativo é `.data` na pasta do projeto. |
+| Variável | Padrão ou origem | Uso |
+| --- | --- | --- |
+| `FLOW_TOKEN` | Gerado por `--init` | Permissão de leitura e escrita para o espaço inteiro |
+| `FLOW_KEY` | Gerado por `--init` | Chave para abrir o conteúdo do banco |
+| `FLOW_HOST` | `127.0.0.1` no processo nativo | Interface de rede de escuta |
+| `PORT` | `3000` | Porta do processo HTTP |
+| `FLOW_DIR` | `.data` no modo nativo e `/data` no contêiner | Pasta de `flow.sqlite` |
 
-As duas chaves geradas têm 32 bytes cada em Base64URL. Restrinja a leitura do `.env` ao usuário que executa a aplicação. O servidor não disponibiliza esse arquivo pela web. Nunca publique a pasta de trabalho inteira em um servidor estático.
+## 📲 Como chegar ao celular
 
-## Acessar no celular
+Por padrão, apenas a própria máquina acessa o servidor. No celular, `127.0.0.1` aponta para o celular. Para conectar outro aparelho, disponibilize um endereço **HTTPS** com certificado confiável na rede privada. Use um proxy reverso para encaminhar a página, os arquivos de `/assets/` e `/api/boards` à mesma instalação.
 
-A configuração inicial permite acesso apenas na própria máquina. Para conectar outro aparelho, coloque um proxy reverso HTTPS com certificado confiável na frente da porta local. Restrinja o acesso à sua rede privada e encaminhe a interface e `/api/boards` para a mesma origem. Não exponha a porta HTTP diretamente à internet.
+Não exponha a porta HTTP diretamente à internet. O servidor local atende um espaço pessoal inteiro com uma credencial compartilhada. Uma instalação pública exigiria controles adicionais de identidade, acesso e monitoramento.
 
-Abra a URL HTTPS no celular, informe o mesmo código em **Sincronizar** e selecione **Usar versão do servidor** depois de conferir a contagem. A versão compartilhada substitui os dados locais desse navegador. O endereço de loopback no celular aponta para o próprio celular.
+## 💾 Recuperação
 
-## Segurança e recuperação
+1. Para uma migração simples, faça **Exportar backup** no aplicativo antes de parar a instalação.
+2. Para preservar o banco, interrompa o serviço e copie a pasta de dados completa, incluindo os arquivos auxiliares do SQLite. Guarde a chave correspondente em outro local protegido.
+3. Antes de restaurar, salve o estado atual. Restaure a pasta com o serviço parado e aponte `FLOW_DIR` para ela. Inicie com a **mesma** `FLOW_KEY`. O servidor testa a leitura na inicialização.
+4. Confira os quadros em outro perfil antes de descartar qualquer cópia antiga.
 
-- A aplicação cifra o conteúdo serializado com AES-256-GCM. Cada gravação recebe um novo vetor de inicialização e vincula a versão ao conteúdo autenticado. Metadados do arquivo SQLite e o identificador da versão continuam visíveis.
-- O processo do servidor consegue ler o conteúdo de quadros sem PIN. Quadros com PIN chegam protegidos pelo navegador. O código de acesso ao servidor e o PIN individual têm finalidades diferentes.
-- Para recuperar o serviço, pare as gravações, preserve o arquivo `flow.sqlite` com os arquivos auxiliares do SQLite e guarde a chave correspondente em local separado. Restaure na pasta apontada por `FLOW_DIR` com a chave original. O servidor verifica a leitura do banco ao iniciar.
-- Se perder `FLOW_KEY`, gerar outra chave não recupera o banco. Guarde também exportações do aplicativo em um local protegido. Para substituir um acesso comprometido, altere apenas `FLOW_TOKEN` por outro valor aleatório de 32 bytes em Base64URL, reinicie o serviço e reconecte os aparelhos.
-- A implementação destina-se a uso pessoal. Uma implantação pública exigiria revisão adicional, gestão de usuários, controles de abuso e monitoramento.
+Se o acesso compartilhado vazar, gere outro `FLOW_TOKEN` aleatório de 32 bytes em Base64URL, mantenha `FLOW_KEY` intacta e reinicie o serviço. No Compose, recrie o contêiner para carregar o novo ambiente. Reconecte os dispositivos. Uma nova chave de banco não recupera dados gravados com a anterior.
+
+---
+
+← [GitHub Pages](pages.md)　·　[Todos os guias](README.md)　·　[Sincronização e backup](sincronizacao.md) →

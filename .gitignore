@@ -17,3 +17,6 @@ Thumbs.db
 *.sqlite*
 *.db*
 *.key
+
+# Manual para leitura offline
+/manual/

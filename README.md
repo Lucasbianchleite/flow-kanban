@@ -1,98 +1,144 @@
-![Flow Kanban ao lado de um lago entre montanhas](docs/img/banner.svg)
+<h1 align="center"><img src="docs/img/flow.svg" width="34" alt=""> Flow Kanban</h1>
 
-# Flow Kanban
+<p align="center"><strong>Planeje no computador, mova cartões no celular e escolha onde guardar seus dados.</strong></p>
 
-[Começo rápido](#começo-rápido) · [Celular](#no-celular) · [Arquitetura](#arquitetura) · [Galeria](#galeria) · [Documentação](#documentação) · [Limitações](#limitações)
+<p align="center">
+  <a href="https://github.com/Lucasbianchleite/flow-kanban/archive/refs/heads/main.zip">📦 Baixar o projeto</a>　·　
+  <a href="docs/uso.md">📱 Primeiro quadro</a>　·　
+  <a href="docs/README.md">📚 Manual com imagens</a>　·　
+  <a href="docs/desenvolvimento.md">🧪 Testes</a>
+</p>
 
-O Flow nasceu de uma necessidade pessoal. Eu queria planejar a semana no computador, marcar entregas pelo celular e evitar o custo de manter um servidor ligado só para guardar uma lista de tarefas.
+![Cena ilustrativa do Flow Kanban aberto no notebook e no celular ao lado do mascote](docs/img/capa.webp)
 
-A primeira versão usa o **GitHub Pages** para entregar a interface e um **repositório privado separado** para sincronizar os quadros. Para quem prefere controlar onde os dados ficam, a segunda versão inclui um servidor **Node.js com SQLite**. As duas compartilham a mesma interface e funcionam com a sincronização desligada.
+Criei o **Flow** para acompanhar minhas metas em dois aparelhos. Queria organizar a semana no PC, concluir tarefas pelo celular e evitar a despesa de manter um servidor ligado para um quadro pessoal.
 
-![Quadro Estúdio Aurora com sete tarefas, quatro etapas e progresso do projeto](docs/img/quadro.png)
+A solução começou com **HTML, CSS e JavaScript**. O navegador guarda as alterações e, se você quiser sincronizar, pode usar um arquivo privado no GitHub ou um servidor próprio com **Node.js e SQLite**. Os dois modos compartilham a interface.
 
-## Começo rápido
+## 🚀 Experimente o Flow
 
-**Para experimentar**, abra [index.html](index.html) no navegador a partir de uma cópia local do projeto. Crie um quadro e adicione uma tarefa. Para testar a persistência e a sincronização em uma origem estável, use uma das opções abaixo.
+1. [Baixe o ZIP](https://github.com/Lucasbianchleite/flow-kanban/archive/refs/heads/main.zip), extraia a pasta inteira e abra `index.html` no navegador.
+2. Em **Novo quadro**, crie um projeto. Adicione uma tarefa com prioridade, prazo e checklist.
+3. Mova o cartão para **Concluído** e observe a porcentagem mudar. Use **Lista** para conferir as entregas de uma vez.
 
-| | GitHub Pages | Servidor local |
+**Só quer conhecer o aplicativo?** Esses três passos funcionam sem cadastro ou instalação de pacotes. Para manter suas tarefas, use sempre o mesmo endereço e perfil de navegador. Exporte um backup antes de trocar de aparelho ou de instalação.
+
+![Tela real do Estúdio Aurora com sete tarefas, quatro colunas e duas entregas concluídas](docs/img/quadro.png)
+
+## 📲 De “A fazer” a “Concluído” com um gesto
+
+No celular, o problema era atravessar quatro colunas sem espaço para mostrar todas de uma vez. O Flow exibe uma por vez e transforma a borda da tela em um controle de avanço. **Segure o cartão, leve-o até a borda e solte na etapa desejada.**
+
+| 1 · Segure o cartão | 2 · Mantenha na borda | 3 · Solte no destino |
+| :---: | :---: | :---: |
+| ![Revisar a página inicial na coluna A fazer](docs/img/celular.png) | ![Gravação do carrossel passando por três etapas sem soltar o cartão](docs/img/passos/gesto.webp) | ![Cartão concluído e progresso atualizado para 43%](docs/img/passos/concluido.png) |
+
+No exemplo, **Revisar a página inicial** vira a terceira entrega de um total de sete. O quadro avança de **29% para 43%**. Já a barra verde continua mostrando **1 de 3** itens do checklist. Cada indicador responde a uma pergunta diferente.
+
+- **❄️ 🍲 🔥 ⚡ Prioridades.** Floco de neve, sopa, chama e raio distinguem baixa, média, alta e urgente. Pause as animações pelo cartão ou para todo o app.
+- **🔎 Busca e filtros.** Procure pelo título, descrição, etiqueta ou responsável. Combine prioridade com prazo para planejar a semana.
+- **🔐 Senha por projeto.** O PIN protege o conteúdo de um quadro. O nome continua visível e não há recuperação da senha.
+- **🗑️ Lixeira.** Use os três pontos do cartão para movê-lo à lixeira. Você pode restaurá-lo antes da exclusão definitiva.
+
+<details>
+<summary><strong>🌙 Ver tema escuro, lista, edição e proteção por senha</strong></summary>
+
+| Tema escuro | Lista no celular | Coluna vazia |
+| :---: | :---: | :---: |
+| ![Modo escuro no celular](docs/img/noite.png) | ![Lista de tarefas no celular](docs/img/lista-celular.png) | ![Dinossauro varrendo teias](docs/img/vazio.png) |
+
+| Editar tarefa | Menu de três pontos | Quadro bloqueado |
+| :---: | :---: | :---: |
+| ![Edição da tarefa](docs/img/editar.png) | ![Opções e controle de movimento](docs/img/opcoes.png) | ![Acesso por PIN](docs/img/protegido.png) |
+
+![Tema escuro no computador](docs/img/escuro.png)
+
+![Visão em lista no computador](docs/img/lista.png)
+
+</details>
+
+## 🏗️ Onde ficam as tarefas?
+
+O Flow salva o trabalho no navegador primeiro. A sincronização é opcional. Para continuar em outro dispositivo, os dois precisam se conectar **ao mesmo destino**.
+
+![Navegador com cópia local, comparação de versões e destinos alternativos no GitHub ou no SQLite](docs/img/arquitetura.svg)
+
+| Decisão | ☁️ GitHub Pages | 🖥️ Servidor próprio |
 | --- | --- | --- |
-| Onde a interface roda | Navegador | Navegador |
-| Onde fica a cópia compartilhada | Arquivo versionado em repositório privado | Registro cifrado no SQLite |
-| Acesso | Token restrito ao repositório de dados | Código compartilhado pelos seus aparelhos |
-| O que manter ligado | Nenhum servidor próprio | Computador ou servidor que executa o Flow |
-| Como começar | [Configurar o Pages](docs/pages.md) | [Executar com Node ou Docker](docs/servidor.md) |
+| Melhor para | Uso pessoal sem manter o PC ligado | Controlar a máquina, o banco e os backups |
+| Interface | Arquivos estáticos publicados no Pages | A mesma interface servida pelo Node.js |
+| Cópia compartilhada | `dados.json` no repositório privado `kanban-dados` | Conteúdo cifrado em `flow.sqlite` |
+| Autorização | Token restrito ao repositório de dados | Código de acesso do servidor |
+| Controle de versão | SHA do arquivo no GitHub | Identificador conferido na gravação SQL |
+| O que manter | Permissões, validade do token e limites da API | Máquina disponível, chaves, HTTPS e backups |
+| Passo a passo | [Configurar o Pages](docs/pages.md) | [Rodar com Node.js ou Docker](docs/servidor.md) |
 
-Com **Node.js 24**, na pasta do projeto, rode o primeiro comando apenas na instalação inicial. Ele cria o arquivo privado `.env`.
+### 💡 Por que usar o GitHub para sincronizar?
+
+Para um quadro pequeno, um arquivo versionado resolveu a troca entre o PC e o celular sem contratar uma máquina dedicada. O **Pages entrega a interface**. A **API do GitHub** lê e atualiza os dados no repositório privado separado.
+
+A economia tem limites. Cada envio grava o conjunto inteiro e gera histórico, inclusive de informações que estavam sem PIN naquele momento. Há limites da API e [condições de uso do Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Para um ambiente que precisa ficar sob seu controle, a outra implementação usa SQLite e dispensa um serviço de banco separado.
+
+### 🛠️ Como iniciar o servidor local
+
+Com **Node.js 24**, abra o terminal na pasta do projeto. Na primeira instalação, gere `.env` com o comando abaixo.
 
 ```sh
 node server.mjs --init
+```
+
+Para iniciar o serviço, execute o segundo comando e mantenha o processo aberto.
+
+```sh
 node --env-file=.env server.mjs
 ```
 
-Abra [localhost na porta 3000](http://localhost:3000). No menu lateral, entre em **Sincronizar** e informe o valor de `FLOW_TOKEN` gerado no arquivo. Guarde `FLOW_KEY` separado do backup do banco. Essa chave fica somente no servidor.
+Abra [o Flow no computador](http://127.0.0.1:3000). Em **Sincronizar**, informe apenas `FLOW_TOKEN` do arquivo gerado. Guarde `FLOW_KEY` em local protegido. O acesso pelo celular exige um [endereço HTTPS acessível na rede](docs/servidor.md).
 
-## No celular
+## 🔄 A primeira sincronização
 
-A tela mostra uma coluna inteira por vez. Deslize para trocar de etapa ou toque no nome da coluna. Para mover um cartão, **segure por um instante e leve até a borda**. Mantenha o dedo ali para atravessar várias colunas. A prévia mostra o destino antes de soltar. Também dá para editar o campo **Status** sem arrastar.
+> **Confira qual aparelho contém seus projetos antes de escolher.** A confirmação vale para o espaço inteiro. Exporte um backup nos dois dispositivos se cada um tiver tarefas próprias.
 
-| Quadro | Arrasto entre etapas | Coluna vazia |
-| :---: | :---: | :---: |
-| ![Quadro no celular](docs/img/celular.png) | ![Cartão sobre a próxima coluna](docs/img/arrasto.png) | ![Dinossauro varrendo teias](docs/img/vazio.png) |
+| O que aparece | O que fazer |
+| --- | --- |
+| Tenho 3 quadros no PC e nenhum no destino | No PC, escolha **Enviar deste dispositivo**. |
+| O celular tem só o quadro inicial e o destino já tem os 3 projetos | No celular, escolha **Usar versão do GitHub** ou **Usar versão do servidor**. |
+| Editei nos dois aparelhos e apareceram versões diferentes | Guarde as duas cópias e siga o [guia de conflitos](docs/sincronizacao.md). |
 
-O botão **Nova tarefa** usa a etapa visível. O menu de três pontos dá acesso à edição, à animação da prioridade e à lixeira. Floco de neve, sopa e chama indicam prioridades baixa, média e alta. O menu lateral permite desligar o movimento em todo o app.
+Com a aba aberta e disponível, o Flow espera cerca de 1,6 segundo depois de editar e verifica o destino a cada 30 segundos. Você também pode usar **Verificar agora**. O projeto atende um espaço pessoal de até **1 MB** por envio, com escolha manual quando as versões divergem.
 
-## Arquitetura
+## 📚 Explore a documentação
 
-```mermaid
-flowchart TD
-    UI["Interface · HTML, CSS e JavaScript"] --> PIN["Proteção opcional por quadro"]
-    PIN --> Local["Cópia do navegador"]
-    Local <--> Sync["Sincronização opcional"]
-    Sync <-->|"Modo Pages"| GH["API Contents do GitHub"]
-    GH <--> Arquivo["Repositório privado · dados.json"]
-    Sync <-->|"Modo servidor"| API["Node.js · /api/boards"]
-    API <--> DB["SQLite · conteúdo cifrado"]
-```
+Cada imagem abre o guia correspondente. O [índice do manual](docs/README.md) organiza os capítulos por objetivo.
 
-Cada alteração é salva primeiro no navegador. Quando a sincronização está ligada, o Flow compara a versão local com a última versão compartilhada. Se os dois lados mudaram, ele oferece um backup e pede que você escolha qual cópia conservar. Essa escolha vale para **todos os quadros**.
+| [01 · Primeiro quadro](docs/uso.md) | [02 · GitHub Pages](docs/pages.md) |
+|:---|:---|
+| [![Prévia do guia Primeiro quadro](docs/img/guias/uso.png)](docs/uso.md) | [![Prévia do guia GitHub Pages](docs/img/guias/pages.png)](docs/pages.md) |
 
-### Como foi desenvolvido
+| [03 · Servidor local](docs/servidor.md) | [04 · Sincronização e backup](docs/sincronizacao.md) |
+|:---|:---|
+| [![Prévia do guia Servidor local](docs/img/guias/servidor.png)](docs/servidor.md) | [![Prévia do guia Sincronização e backup](docs/img/guias/sincronizacao.png)](docs/sincronizacao.md) |
 
-1. **Organização pessoal.** O modelo de dados reúne quadros, colunas, tarefas e checklists. Quadro e lista mostram os mesmos dados. A lixeira conserva a coluna de origem para permitir a restauração.
-2. **Interface.** A paisagem, o balão, o dinossauro e as prioridades usam SVG e CSS. O JavaScript acompanha o progresso, o tema e a preferência de movimento. No celular, um toque curto abre o cartão e um toque longo inicia a movimentação.
-3. **Sincronização econômica.** Para o volume de um único usuário, guardar um arquivo pequeno pela API do GitHub resolveu a troca entre aparelhos sem manter uma aplicação de servidor em execução.
-4. **Servidor próprio.** O servidor entrega a mesma página com o modo local ativado. O cliente passa a consultar a API na própria origem. Uma atualização condicional no SQLite impede que um aparelho grave sobre uma versão mais recente.
+| [05 · Arquitetura e testes](docs/desenvolvimento.md) | [06 · API local](docs/api.md) |
+|:---|:---|
+| [![Prévia do guia Arquitetura e testes](docs/img/guias/desenvolvimento.png)](docs/desenvolvimento.md) | [![Prévia do guia API local](docs/img/guias/api.png)](docs/api.md) |
 
-## Galeria
+## 🧪 Como conferir o projeto
 
-Capturas locais da aplicação em execução com um projeto fictício. As telas móveis foram registradas em navegador com toque emulado.
+Os [testes reproduzíveis](docs/desenvolvimento.md) usam dados fictícios e perfis descartáveis. O que cada teste cobre fica explícito no código.
 
-| Tema escuro | Lista no celular | Menu lateral |
-| :---: | :---: | :---: |
-| ![Cartões no modo escuro](docs/img/noite.png) | ![Lista sem rolagem lateral](docs/img/lista-celular.png) | ![Navegação e preferências](docs/img/menu.png) |
+| Teste | Cenário verificado |
+| --- | --- |
+| [Interface móvel](tests/mobile.cjs) | Cinco larguras entre 320 e 720 pixels, arrasto nos dois sentidos, menus, lista e PIN |
+| [Integração com o GitHub](tests/pages.cjs) | API simulada, duas sessões, recusa de repositório público e conflito de versões |
+| [Servidor local](tests/local.cjs) | Node.js e SQLite reais em ambiente temporário, autenticação, conteúdo cifrado e proteção contra escrita desatualizada |
 
-| Edição | Ações rápidas | Acesso por quadro |
-| :---: | :---: | :---: |
-| ![Editar tarefa](docs/img/editar.png) | ![Menu de três pontos](docs/img/opcoes.png) | ![Quadro com PIN](docs/img/protegido.png) |
+A emulação de toque foi feita em Chromium. Os testes automatizados não cobrem um iPhone físico, a publicação do Pages em uma conta real nem o contêiner Docker.
 
-<details>
-<summary>Ver o quadro e a lista no computador em tema escuro</summary>
+---
 
-![Quadro no computador](docs/img/escuro.png)
+![Cena ilustrativa do dinossauro do Flow com uma vassoura em miniatura](docs/img/mascote.webp)
 
-![Lista no computador](docs/img/lista.png)
-</details>
+<p align="center"><strong>🦖 Quando a coluna fica vazia, o dinossauro cuida das teias.</strong></p>
 
-## Documentação
-
-- [GitHub Pages e repositório privado](docs/pages.md) explica a configuração, o primeiro envio e a troca de aparelho.
-- [Servidor local e Docker Compose](docs/servidor.md) cobre instalação, chaves, acesso pelo celular e recuperação do banco.
-- [Código, sincronização e testes](docs/desenvolvimento.md) apresenta a estrutura dos arquivos, os conflitos e como reproduzir os testes.
-
-## Limitações
-
-- **Uso pessoal.** Um acesso representa o espaço inteiro. Não há contas individuais nem edição simultânea em tempo real.
-- **Tamanho.** O modo Pages limita o arquivo a 1 MB e o servidor limita os dados a 1 MB. A sincronização envia o conjunto inteiro.
-- **Privacidade.** O PIN cifra o conteúdo do quadro no navegador. O nome fica visível. Dados sem PIN podem ser lidos no navegador e no histórico do repositório privado. Uma senha criada hoje não protege cópias antigas. Não há recuperação do PIN.
-- **Disponibilidade.** A versão Pages depende da API do GitHub para sincronizar. O servidor local depende da máquina ligada e acessível. O armazenamento do navegador pode ser apagado. Exporte backups regularmente.
-- **Custos.** A versão Pages foi pensada para uso pessoal dentro das condições do plano do GitHub. O servidor exige recursos próprios, energia e manutenção. O projeto não provisiona serviços pagos.
+<sub>As telas e a gravação foram capturadas localmente com o projeto fictício Estúdio Aurora. As cenas fotográficas de abertura e encerramento foram geradas com IA a partir da interface.</sub>

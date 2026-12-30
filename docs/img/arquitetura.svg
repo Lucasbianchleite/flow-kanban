@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+  <title id="title">Como o Flow guarda os quadros</title>
+  <desc id="desc">O navegador mantém a cópia local. Se conectar, o Flow compara versões e usa um de dois destinos, o arquivo privado no GitHub ou o banco SQLite no servidor Node.js.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#f2f7ff"/><stop offset="1" stop-color="#e7f1fe"/></linearGradient>
+    <linearGradient id="primary" x1="0" x2=".8" y1=".15" y2="1"><stop stop-color="#217aff"/><stop offset="1" stop-color="#1154c3"/></linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.2" fill="#b6cbe7" opacity=".47"/></pattern>
+    <marker id="head" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M1 1l9 5-9 5" stroke="#5084c7" stroke-width="2.4" stroke-linejoin="round" fill="none"/></marker>
+    <g id="card"><rect y="5" width="330" height="188" rx="26" fill="#dbe7f7"/><rect width="330" height="188" rx="26" fill="white" stroke="#ccdcf1" stroke-width="1.5"/></g>
+    <style>text {font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#142f52}
+    .label{font-weight:700;letter-spacing:1.5px;font-size:16px}
+    .title{font-weight:700;letter-spacing:-.55px;font-size:29px}
+    .note{fill:#425d7e;font-size:20px}
+    .blue{fill:#105fbe}.green{fill:#04735d}.violet{fill:#6743be}.white{fill:#fff}.sky{fill:#d8ecff}
+    .icon{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}</style>
+  </defs>
+  <rect width="1200" height="512" rx="32" fill="url(#sky)"/>
+  <rect width="1200" height="512" rx="32" fill="url(#grid)"/>
+  <g fill="none" stroke="#5084c7" stroke-width="4" stroke-linecap="round" marker-start="url(#head)" marker-end="url(#head)">
+    <path d="M371 256H425"/>
+    <path d="M775 230C805 230 786 132 824 132"/>
+    <path d="M775 282C805 282 786 380 824 380"/>
+  </g>
+  <g transform="translate(30 162)">
+    <use href="#card"/>
+    <rect x="26" y="21" width="48" height="48" rx="14" fill="#e4efff"/>
+    <g class="icon" stroke="#1769eb"><rect x="35" y="34" width="25" height="17" rx="3"/><path d="M33 56h16"/><rect x="54" y="41" width="11" height="18" rx="2.5" fill="#e4efff"/></g>
+    <text x="89" y="51" class="label blue">PC E CELULAR</text>
+    <text x="26" y="107" class="title">Navegador</text>
+    <text x="26" y="139" class="note">Salva a cópia local</text>
+    <text x="26" y="165" class="note">e cifra quadros com PIN.</text>
+  </g>
+  <g transform="translate(435 162)">
+    <rect y="6" width="330" height="188" rx="26" fill="#cbdffb"/><rect width="330" height="188" rx="26" fill="url(#primary)"/>
+    <rect x="26" y="21" width="48" height="48" rx="14" fill="#fff" opacity=".16"/>
+    <path class="icon" stroke="#fff" d="M36 44a14 14 0 0 1 24-8l3 4m0-8v8h-8m9 6a14 14 0 0 1-24 8l-3-4m0 8v-8h8"/>
+    <text x="89" y="51" class="label white">OPCIONAL</text>
+    <text x="26" y="107" class="title white">Sincronização</text>
+    <text x="26" y="139" class="note white">Compara as versões</text>
+    <text x="26" y="165" class="note white">antes de enviar ou receber.</text>
+  </g>
+  <g transform="translate(838 38)">
+    <use href="#card"/>
+    <rect x="26" y="21" width="48" height="48" rx="14" fill="#efeaff"/>
+    <g class="icon" stroke="#704cc2"><circle cx="42" cy="35" r="4"/><circle cx="58" cy="35" r="4"/><circle cx="42" cy="56" r="4"/><path d="M42 39v13m16-13q0 8-9 8h-7"/></g>
+    <text x="89" y="51" class="label violet">MODO PAGES</text>
+    <text x="26" y="107" class="title">API do GitHub</text>
+    <text x="26" y="139" class="note">Arquivo dados.json em</text>
+    <text x="26" y="165" class="note">um repositório privado.</text>
+  </g>
+  <g transform="translate(838 286)">
+    <use href="#card"/>
+    <rect x="26" y="21" width="48" height="48" rx="14" fill="#ddf6ee"/>
+    <g class="icon" stroke="#05816a"><ellipse cx="50" cy="36" rx="13" ry="5"/><path d="M37 36v18c0 7 26 7 26 0V36M37 45c0 7 26 7 26 0"/></g>
+    <text x="89" y="51" class="label green">MODO SERVIDOR</text>
+    <text x="26" y="107" class="title">Node.js + SQLite</text>
+    <text x="26" y="139" class="note">API local com conteúdo</text>
+    <text x="26" y="165" class="note">cifrado no banco.</text>
+  </g>
+</svg>
